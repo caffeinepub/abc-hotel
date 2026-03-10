@@ -1,0 +1,127 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-VariableFont.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 0.99 0.002 75;
+    --foreground: 0.18 0.025 255;
+
+    /* Cards */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.025 255;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.025 255;
+
+    /* Primary = Deep Navy */
+    --primary: 0.18 0.05 255;
+    --primary-foreground: 0.99 0.005 75;
+
+    /* Secondary = Light warm gray */
+    --secondary: 0.96 0.01 75;
+    --secondary-foreground: 0.18 0.025 255;
+
+    /* Muted */
+    --muted: 0.95 0.008 75;
+    --muted-foreground: 0.5 0.02 255;
+
+    /* Accent = Gold */
+    --accent: 0.78 0.13 78;
+    --accent-foreground: 0.15 0.03 255;
+
+    /* Destructive */
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 1 0 0;
+
+    /* Borders */
+    --border: 0.88 0.015 75;
+    --input: 0.88 0.015 75;
+    --ring: 0.78 0.13 78;
+
+    --radius: 0.25rem;
+
+    /* Charts */
+    --chart-1: 0.78 0.13 78;
+    --chart-2: 0.55 0.12 255;
+    --chart-3: 0.65 0.1 150;
+    --chart-4: 0.6 0.15 30;
+    --chart-5: 0.72 0.08 200;
+
+    /* Sidebar */
+    --sidebar: 0.18 0.05 255;
+    --sidebar-foreground: 0.97 0.005 75;
+    --sidebar-primary: 0.78 0.13 78;
+    --sidebar-primary-foreground: 0.15 0.03 255;
+    --sidebar-accent: 0.25 0.04 255;
+    --sidebar-accent-foreground: 0.97 0.005 75;
+    --sidebar-border: 0.28 0.04 255;
+    --sidebar-ring: 0.78 0.13 78;
+
+    /* Custom hotel tokens */
+    --gold: 0.78 0.13 78;
+    --navy: 0.18 0.05 255;
+    --navy-light: 0.25 0.06 255;
+    --cream: 0.97 0.01 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl text-primary font-bold;
+  }
+
+  .gold-divider {
+    @apply w-16 h-0.5 bg-accent mx-auto my-4;
+  }
+
+  .btn-gold {
+    @apply bg-accent text-accent-foreground font-semibold px-8 py-3 transition-all duration-300 hover:brightness-110 hover:shadow-lg;
+  }
+
+  .btn-outline-white {
+    @apply border-2 border-white text-white font-semibold px-8 py-3 transition-all duration-300 hover:bg-white hover:text-primary;
+  }
+}
